@@ -45,6 +45,25 @@ drive every design choice here:
   every order tagged `mf1.<commit8>.<n>`, hysteresis so the book does not
   churn on noise, and a hard flatten well before the deadline.
 
+## Version 2 upgrades
+
+- **Conviction-scaled gross** — base gross rises to 3.3x equity and scales
+  with the average strength of the top signals (0.65x–1.15x), so leverage is
+  spent when momentum is actually being paid.
+- **Breakout + acceleration terms** in the score (24h range position and
+  1h-vs-4h acceleration) on top of the multi-horizon momentum blend.
+- **BTC regime tilt** — shorts shrink to hedge size in a strong tape and
+  grow when BTC itself is breaking down.
+- **Liquidity caps and weights** — no position exceeds 0.8% of a coin's
+  daily volume, and thin coins get less weight, keeping exits cheap.
+- **Funding filter** — a direction that would pay more than 0.03%/hour in
+  funding is skipped entirely.
+- **Per-position exits** — hard stop at -5% of notional, trailing exit after
+  a position has paid +8%, with a two-hour cooldown before re-entry.
+- **Daily profit lock** — once the UTC day is up 8% or more, giving back to
+  55% of the peak flattens the book and banks the split.
+- **Overlap lock** — scheduled ticks can never trade against each other.
+
 ## Layout
 
 - `main.ts` — sandbox entrypoint; copies `PREDICTED.json` to `/output`.
