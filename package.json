@@ -1,0 +1,14 @@
+{
+  "name": "barito-perp-compass",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Cross-sectional momentum compass for crypto perpetuals paper trading on predicted.gg, sized for MPPM(gamma=10) daily splits.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "dry": "DRY_RUN=1 node node/bot.mjs",
+    "tick": "node node/bot.mjs"
+  }
+}
